@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secret Santa – Admin</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="lights" aria-hidden="true"></div>
+
+<!-- Admin login -->
+<main id="login-view">
+  <section class="screen active">
+    <div class="card">
+      <div class="hero-emoji"><span>🔐</span><span>🎅</span></div>
+      <h1>Organiser Login</h1>
+      <p class="sub">Private area – only the organiser can see Secret Santa assignments.</p>
+      <form id="admin-login" autocomplete="off">
+        <div class="field"><label for="pw">Admin password</label><input id="pw" type="password" required></div>
+        <button class="btn" type="submit">Sign in</button>
+        <p class="msg" id="login-msg"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- Dashboard -->
+<div class="admin-wrap hidden" id="dash">
+  <h1>🎄 Secret Santa – Organiser Dashboard</h1>
+  <p class="sub">Game status: <span class="badge" id="status-badge"></span></p>
+
+  <div class="stats">
+    <div class="stat"><b id="s-total">0</b><span>Participants</span></div>
+    <div class="stat"><b id="s-spun">0</b><span>Have spun</span></div>
+    <div class="stat"><b id="s-booked">0</b><span>Booked names</span></div>
+    <div class="stat"><b id="s-free">0</b><span>Still available</span></div>
+  </div>
+
+  <div class="controls">
+    <button class="btn small gold" data-status="open">▶ Start game</button>
+    <button class="btn small" data-status="closed">⏹ Close game</button>
+    <button class="btn small ghost" id="reset-btn">↺ Reset entire game</button>
+    <button class="btn small ghost" id="refresh-btn">⟳ Refresh</button>
+    <button class="btn small ghost" id="logout-btn">Sign out</button>
+  </div>
+  <p class="msg" id="dash-msg"></p>
+
+  <div class="card">
+    <h3 style="font-family:var(--display);color:var(--gold);font-size:1.6rem;">Participants &amp; access codes</h3>
+    <p class="hint" style="text-align:left;margin-top:6px;">Send each person <b>their own</b> code privately. Names and codes can be edited only before anyone has spun.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Name</th><th>Access code</th><th>Spun?</th><th>Secret Santa for</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <form class="row-add" id="add-form">
+      <input type="text" id="new-name" placeholder="Add a participant name" maxlength="40">
+      <button class="btn small gold" type="submit">+ Add</button>
+    </form>
+  </div>
+
+  <div class="card section">
+    <h3 style="font-family:var(--display);color:var(--gold);font-size:1.6rem;">Name availability</h3>
+    <p class="hint" style="text-align:left;margin-top:6px;">Booked = already picked by someone (can no longer be drawn).</p>
+    <div class="label" style="margin-top:14px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-soft);">Booked</div>
+    <div class="chips" id="booked-chips"></div>
+    <div class="label" style="margin-top:16px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-soft);">Still available</div>
+    <div class="chips" id="free-chips"></div>
+  </div>
+</div>
+
+<script src="fx.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
